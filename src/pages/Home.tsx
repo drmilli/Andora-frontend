@@ -343,13 +343,10 @@ function Home() {
             className="hero-font text-center"
           >
             <h2 className="text-3xl font-semibold sm:text-4xl">
-              Why Clients Stick With Us
+              What We Do
             </h2>
             <p className="mt-4 text-base text-white/70 sm:text-lg">
-              At Audora, we make it easier for artists to be heard, seen, and
-              celebrated. Whether you&apos;re just starting out or already
-              building your audience, we provide the tools, network, and support
-              to take your music further.
+      We use AI and data intelligence to make music promotion smarter, more targeted and measurable.
             </p>
           </motion.div>
 
@@ -368,30 +365,29 @@ function Home() {
               <img
                 src={cardOneGlow}
                 alt=""
-                className="pointer-events-none absolute -top-20 left-1/2 w-[140%] -translate-x-1/2 opacity-80"
+                className="pointer-events-none absolute -top-20 left-1/2 w-[140%] -translate-x-1/2 opacity-80 blur-2xl"
               />
               <img
                 src={cardOneWave}
                 alt=""
-                className="pointer-events-none absolute -right-6 bottom-0 w-36 opacity-70"
+                className="pointer-events-none absolute -right-6 bottom-0 w-36 opacity-70 blur-xs"
               />
               <img
                 src={cardOneBulb}
                 alt=""
-                className="pointer-events-none absolute right-40 bottom-20 w-14"
+                className="pointer-events-none absolute right-40 bottom-20 w-14 blur-xs"
               />
               <img
                 src={cardOneStack}
                 alt=""
-                className="pointer-events-none absolute left-1/2 bottom-6 w-50 -translate-x-1/2"
+                className="pointer-events-none absolute left-1/2 bottom-6 w-50 -translate-x-1/2  blur-xs "
               />
               <div className="relative z-10">
                 <h3 className="hero-font text-2xl font-semibold">
-                  Artist Dashboard
+                  Song Analysis
                 </h3>
                 <p className="mt-4 text-sm text-white sm:text-base">
-                  Manage your entire music journey in one place – track
-                  performance, view insights, and stay updated on every release.
+                Analyses uploaded songs to identify their genre, mood and sound characteristics.
                 </p>
               </div>
             </motion.div>
@@ -404,26 +400,25 @@ function Home() {
               <img
                 src={cardTwoGlow}
                 alt=""
-                className="pointer-events-none absolute -top-24 left-1/2 w-[130%] -translate-x-1/2 opacity-80"
+                className="pointer-events-none absolute -top-24 left-1/2 w-[130%] -translate-x-1/2 opacity-80 blur-xs"
               />
               <img
                 src={cardTwoWave}
                 alt=""
-                className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60"
+                className="pointer-events-none absolute inset-x-0 bottom-0 w-full opacity-60 blur-xs"
               />
               <img
                 src={cardTwoGlobe}
                 alt=""
-                className="pointer-events-none absolute  right-35 bottom-0 w-24"
+                className="pointer-events-none absolute  right-35 bottom-0 w-24 blur-lg"
               />
               <div className="relative z-10">
                 <h3 className="hero-font text-2xl font-semibold">
-                  Global Music Distribution
+                 Influencer Matching
                 </h3>
                 <p className="mt-4 text-sm text-white sm:text-base">
-                  Upload your songs and videos once – we&apos;ll deliver them to
-                  top streaming platforms, radio stations, and TV channels
-                  worldwide. No hassle, no middlemen. Just pure reach.
+ Identifies suitable influencers based on a song's genre, sound, audience relevance and influencer engagement performance.
+
                 </p>
               </div>
             </motion.div>
@@ -436,21 +431,20 @@ function Home() {
               <img
                 src={cardThreeGlow}
                 alt=""
-                className="pointer-events-none absolute -top-16 left-1/2 w-[130%] -translate-x-1/2 opacity-80"
+                className="pointer-events-none absolute -top-16 left-1/2 w-[130%] -translate-x-1/2 opacity-80 blur-sm"
               />
               <img
                 src={cardThreeStack}
                 alt=""
-                className="pointer-events-none absolute left-1/2 bottom-8 w-50 -translate-x-1/2"
+                className="pointer-events-none absolute left-1/2 bottom-8 w-50 -translate-x-1/2 blur-sm"
               />
               <div className="relative z-10">
                 <h3 className="hero-font text-2xl font-semibold">
-                  Promotion Tracking Dashboard
+                  Engagement Intelligence
                 </h3>
                 <p className="mt-4 text-sm text-white sm:text-base">
-                  Monitor the progress of every job you assign to influencers,
-                  radio, or TV — see real-time updates, performance reports, and
-                  completed tasks all in one place.
+ Evaluates influencer engagement patterns to support more informed influencer selection and promotional pricing.
+
                 </p>
               </div>
             </motion.div>
@@ -463,17 +457,17 @@ function Home() {
               <img
                 src={cardFourCorner}
                 alt=""
-                className="pointer-events-none absolute -top-16 left-0 w-64 opacity-70"
+                className="pointer-events-none absolute -top-16 left-0 w-64 opacity-70 blur-xs"
               />
               <img
                 src={cardFourBeacon}
                 alt=""
-                className="pointer-events-none absolute right-10 top-12 w-20"
+                className="pointer-events-none absolute right-10 top-12 w-20 blur-lg"
               />
               <img
                 src={cardFourChart}
                 alt=""
-                className="pointer-events-none absolute left-8 bottom-10 w-32"
+                className="pointer-events-none absolute left-8 bottom-10 w-32 blur-xs"
               />
               <div className="relative z-10">
                 <h3 className="hero-font text-2xl font-semibold">
@@ -506,12 +500,12 @@ function Home() {
               <img
                 src={cardFiveCorner}
                 alt=""
-                className="pointer-events-none absolute -top-12 left-0 w-64 opacity-70"
+                className="pointer-events-none absolute -top-12 left-0 w-64 opacity-70 blur-sm"
               />
               <img
                 src={cardFiveGlow}
                 alt=""
-                className="pointer-events-none absolute right-0 bottom-0 w-[120%] opacity-70"
+                className="pointer-events-none absolute right-0 bottom-0 w-[120%] opacity-70 blur-lg"
               />
               <div className="relative z-10">
                 <h3 className="hero-font text-2xl font-semibold">

@@ -20,7 +20,7 @@ export const Nav: React.FC = () => {
                 <a href="#home">Home</a>
               </li>
               <li className="hover:text-white">
-                <a href="#offer">What we offer</a>
+                <a href="#offer">What we do</a>
               </li>
               <li className="hover:text-white">
                 <a href="#faq">FAQ</a>

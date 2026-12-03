@@ -198,7 +198,7 @@ console.log(loading)
         ) : (
           showSearch &&
           role !== "influencer" &&
-          role !== "station" && (
+          role !== "station" &&  pathname == "/dashboard" &&  (
             <div className="hidden sm:block">
               <button
                 onClick={openCampaignModal}
