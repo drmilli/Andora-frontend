@@ -10,7 +10,6 @@ import {
   Wallet,
   User,
   X,
-  Lock,
   Scale,
   LogOut,
   Store,
@@ -186,7 +185,7 @@ export const Sidebar: React.FC<{
   const context = useContext(AppContext);
   const user = context?.user;
   const role = user?.role?.toLowerCase();
-
+ const profilepic=user?.profilePicture?user?.profilePicture:"https://img.icons8.com/?size=100&id=7819&format=png&color=000000";
   const navItems =
     role === "influencer"
       ? influencerNavItems
@@ -262,9 +261,9 @@ export const Sidebar: React.FC<{
             {isCampaignStrategist(role) && (
               <div className="mb-4 flex items-center gap-3 px-2">
                 <img
-                  src={user?.profilePicture || "https://i.pravatar.cc/80?img=5"}
+                  src={profilepic}
                   alt={displayName}
-                  className="h-10 w-10 rounded-full object-cover"
+                  className="h-10 w-10 rounded-full object-cover border-1 border-[#A67102]"
                 />
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-white">{displayName}</p>

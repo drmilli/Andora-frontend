@@ -96,8 +96,9 @@ export const Footer: React.FC = () => {
 
           <div className="mt-16 border-t border-white/10"></div>
           <p className="mt-6 text-sm text-white/70">
-            Copyright © {currentYear} Audora | All Rights Reserved
+            Copyright © {currentYear} Audora LTD | All Rights Reserved
           </p>
+         
         </div>
       </footer>
     );

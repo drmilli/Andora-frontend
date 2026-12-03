@@ -83,7 +83,7 @@ export const PrivacyPolicyPage: React.FC = () => {
             <p className="mb-4">
               If you have any questions about this privacy policy or our privacy practices, please contact us at:
             </p>
-            <p className="text-[#f5b640]">support@audora.io</p>
+          <a href="mailto:hello@audorasounds.com" className="text-[#f5b640]">hello@audorasounds.com</a>   
           </section>
         </div>
       </main>

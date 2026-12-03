@@ -18,7 +18,7 @@ import {
 import { getUserMedia } from "@/services/media";
 import type { Media } from "@/types/media";
 import { apiErrorMessage, formatNaira, platformIcon } from "@/lib/influencer";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { CAMPAIGN_GOALS, GENRES } from "@/lib/genres";
 
 const statusStyles: Record<CampaignType["status"], string> = {
@@ -157,12 +157,11 @@ export const Campaign: React.FC = () => {
     }
   };
 
-  const selected = packages.find((p) => p.tier === tier);
 
   return (
     <div className="w-full pb-28 md:pb-0">
      
-      <div className="rounded-2xl p-6 mb-6">
+      <div className="rounded-2xl p-2 mb-2">
         <div className="flex justify-between items-start mb-5 flex-wrap gap-3">
           <div>
             <h3 className="text-white text-lg font-semibold mb-1">Start a new campaign</h3>
@@ -180,27 +179,6 @@ export const Campaign: React.FC = () => {
           </p>
         )}
 
-        {/* Packages come from the API so the price shown is the price charged */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {packages.map((pkg) => (
-            <button
-              type="button"
-              key={pkg.tier}
-              onClick={() => openDialog(pkg.tier)}
-              className="bg-[#0D0B07] border border-gray-800 hover:border-[#A67102] rounded-xl p-4 flex justify-between items-start text-left transition-colors"
-            >
-              <div>
-                <p className="text-white text-sm font-medium">{pkg.name}</p>
-                <p className="text-gray-500 text-xs mt-1">
-                  Influencer ({pkg.influencerCount}) &bull; {pkg.durationDays} days
-                </p>
-              </div>
-              <p className="text-white text-sm font-semibold whitespace-nowrap">
-                {formatNaira(pkg.budget)}
-              </p>
-            </button>
-          ))}
-        </div>
       </div>
 
       {/* Campaigns */}
@@ -415,19 +393,10 @@ export const Campaign: React.FC = () => {
               />
             </div>
 
-            {selected && (
-              <p className="text-xs text-gray-400">
-                {formatNaira(selected.budget)} comes out of your wallet now and is held
-                while a strategist reviews your track. If it's declined, or you withdraw
-                before review, you get it all back. Once approved, it's held until each
-                influencer finishes; if fewer than {selected.influencerCount} are available
-                you're refunded the difference.
-              </p>
-            )}
 
             {error && (
               <p className="text-red-400 text-sm" role="alert">
-                {error}
+                {error} <Link to="/billing" className="text-[#A67102] underline">Add funds</Link>
               </p>
             )}
           </form>
