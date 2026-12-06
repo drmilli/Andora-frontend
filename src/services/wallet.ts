@@ -12,8 +12,9 @@ export const getWallet = async (): Promise<Wallet> => {
 };
 
 /**
- * Start a Paystack deposit. Send the user to `authorization_url`; Paystack
- * brings them back to /dashboard/wallet?reference=..., where verifyDeposit runs.
+ * Start a Whop deposit. Send the user to `authorization_url`; Whop brings
+ * them back to /dashboard/wallet?reference=...&payment=pay_..., where
+ * verifyDeposit runs.
  */
 export const startDeposit = async (
   amount: number
@@ -22,10 +23,16 @@ export const startDeposit = async (
   return res.data;
 };
 
-/** Confirms a deposit with Paystack and credits the wallet (safe to call twice). */
+/**
+ * Confirms a deposit with Whop and credits the wallet (safe to call twice).
+ * `pending: true` means Whop is still processing; the webhook will credit it.
+ */
 export const verifyDeposit = async (
-  reference: string
-): Promise<{ message: string; wallet: Wallet }> => {
-  const res = await api.get("/wallet/verify", { params: { reference } });
+  reference: string,
+  paymentId?: string | null
+): Promise<{ message: string; wallet?: Wallet; pending?: boolean }> => {
+  const res = await api.get("/wallet/verify", {
+    params: { reference, ...(paymentId ? { payment: paymentId } : {}) },
+  });
   return res.data;
 };
