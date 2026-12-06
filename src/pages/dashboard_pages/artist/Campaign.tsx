@@ -11,10 +11,12 @@ import { Button } from "@/components/ui/button";
 import type { Campaign as CampaignType, CampaignPackage } from "@/types/artist/campaign";
 import {
   cancelCampaign,
-  createCampaign,
+  checkoutCampaign,
+  confirmCampaignCheckout,
   fetchCampaignPackages,
   fetchCampaigns,
 } from "@/services/artist/campaigns";
+import { getWallet } from "@/services/wallet";
 import { getUserMedia } from "@/services/media";
 import type { Media } from "@/types/media";
 import { apiErrorMessage, formatNaira, platformIcon } from "@/lib/influencer";
@@ -51,6 +53,7 @@ export const Campaign: React.FC = () => {
   const [genre, setGenre] = React.useState("");
   const [goal, setGoal] = React.useState("");
   const [submitting, setSubmitting] = React.useState(false);
+  const [balance, setBalance] = React.useState<number | null>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const [cancelling, setCancelling] = React.useState<string | null>(null);
@@ -59,12 +62,14 @@ export const Campaign: React.FC = () => {
     try {
       setLoading(true);
       setError(null);
-      const [pkgs, list] = await Promise.all([
+      const [pkgs, list, wallet] = await Promise.all([
         fetchCampaignPackages(),
         fetchCampaigns(1, 50),
+        getWallet().catch(() => null),
       ]);
       setPackages(pkgs);
       setCampaigns(list.data);
+      if (wallet) setBalance(wallet.balance);
     } catch (err) {
       setError(apiErrorMessage(err, "Could not load your campaigns"));
     } finally {
@@ -72,9 +77,44 @@ export const Campaign: React.FC = () => {
     }
   }, []);
 
+  // Back from Whop (?reference=...&payment=pay_...&status=...): confirm the
+  // payment and submit the campaign it paid for before loading the list, so
+  // it shows up straight away
   React.useEffect(() => {
-    load();
-  }, [load]);
+    const params = new URLSearchParams(location.search);
+    const reference = params.get("reference");
+    const paymentId = params.get("payment");
+    const whopStatus = params.get("status");
+    const run = async () => {
+      if (reference) {
+        navigate(location.pathname, { replace: true });
+        try {
+          if (whopStatus === "canceled" || whopStatus === "failed") {
+            setError("Payment was not completed, so the campaign wasn't submitted. You have not been charged.");
+          } else {
+            const res = await confirmCampaignCheckout(reference, paymentId);
+            if (res.pending) {
+              setNotice(
+                "Payment is processing. Your campaign will be submitted for review automatically once it clears; refresh in a minute."
+              );
+            } else {
+              setNotice(
+                `Payment received. ${formatNaira(res.campaign.budget)} is held from your wallet and your campaign is in review; it goes live once a strategist approves it. If it's declined you're refunded in full.`
+              );
+            }
+          }
+        } catch (err) {
+          setError(
+            apiErrorMessage(err, "We couldn't confirm that payment yet. If you were charged, refresh in a minute; the money will be in your wallet.")
+          );
+        }
+      }
+      await load();
+    };
+    run();
+    // Only on first load: the reference is cleared from the URL above
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   React.useEffect(() => {
     getUserMedia()
@@ -91,6 +131,9 @@ export const Campaign: React.FC = () => {
     setError(null);
     setNotice(null);
     setOpen(true);
+    getWallet()
+      .then((w) => setBalance(w.balance))
+      .catch(() => {});
   };
 
   // Arriving from the header's "Start Campaign" flow with a song and package picked
@@ -119,16 +162,21 @@ export const Campaign: React.FC = () => {
     try {
       setSubmitting(true);
       setError(null);
-      const created = await createCampaign({
+      const result = await checkoutCampaign({
         tier,
         mediaId,
         genre: genre || undefined,
         goal: goal || undefined,
         message: message.trim() || undefined,
       });
+      if (result.paid === "whop") {
+        // Whop brings the artist back here with ?reference=...&payment=...
+        window.location.assign(result.authorization_url);
+        return;
+      }
       setOpen(false);
       setNotice(
-        `Submitted for review. ${formatNaira(created.budget)} is held from your wallet; a strategist will review your track and the campaign goes live once approved. If it's declined you're refunded in full.`
+        `Submitted for review. ${formatNaira(result.campaign.budget)} is held from your wallet; a strategist will review your track and the campaign goes live once approved. If it's declined you're refunded in full.`
       );
       await load();
     } catch (err) {
@@ -157,6 +205,15 @@ export const Campaign: React.FC = () => {
     }
   };
 
+<<<<<<< Updated upstream
+=======
+  const selected = packages.find((p) => p.tier === tier);
+  // What Whop will charge if the wallet doesn't cover the package (min ₦100)
+  const shortfall =
+    selected && balance !== null && balance < selected.budget
+      ? Math.max(Math.round((selected.budget - balance) * 100) / 100, 100)
+      : 0;
+>>>>>>> Stashed changes
 
   return (
     <div className="w-full pb-28 md:pb-0">
@@ -393,6 +450,39 @@ export const Campaign: React.FC = () => {
               />
             </div>
 
+<<<<<<< Updated upstream
+=======
+            {selected && (
+              <div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 text-sm space-y-1">
+                <div className="flex justify-between">
+                  <span className="text-gray-400">Package price</span>
+                  <span>{formatNaira(selected.budget)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-gray-400">Wallet balance</span>
+                  <span>{balance === null ? "—" : formatNaira(balance)}</span>
+                </div>
+                {shortfall > 0 && (
+                  <div className="flex justify-between border-t border-zinc-800 pt-1 font-medium text-[#A67102]">
+                    <span>Pay now with Whop</span>
+                    <span>{formatNaira(shortfall)}</span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {selected && (
+              <p className="text-xs text-gray-400">
+                {shortfall > 0 &&
+                  `You'll pay ${formatNaira(shortfall)} on Whop to cover the difference; it goes into your wallet and the campaign is submitted when you're brought back. `}
+                {formatNaira(selected.budget)} comes out of your wallet and is held
+                while a strategist reviews your track. If it's declined, or you withdraw
+                before review, you get it all back. Once approved, it's held until each
+                influencer finishes; if fewer than {selected.influencerCount} are available
+                you're refunded the difference.
+              </p>
+            )}
+>>>>>>> Stashed changes
 
             {error && (
               <p className="text-red-400 text-sm" role="alert">
@@ -407,7 +497,15 @@ export const Campaign: React.FC = () => {
               onClick={submit}
               className="w-full bg-[#A67102] h-[48px] disabled:opacity-50"
             >
-              {submitting ? "Submitting..." : "Submit for review"}
+              {submitting
+                ? shortfall > 0
+                  ? "Opening Whop..."
+                  : "Submitting..."
+                : shortfall > 0
+                ? `Pay ${formatNaira(shortfall)} & submit`
+                : selected
+                ? `Pay ${formatNaira(selected.budget)} from wallet & submit`
+                : "Submit for review"}
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -39,19 +39,28 @@ function BillingPage() {
   const [redirecting, setRedirecting] = React.useState(false);
 
   React.useEffect(() => {
-    const reference = searchParams.get('reference') || searchParams.get('trxref');
+    const reference = searchParams.get('reference');
+    const paymentId = searchParams.get('payment');
+    const whopStatus = searchParams.get('status');
     const run = async () => {
-      // Coming back from Paystack: confirm the payment first, then load the balance
+      // Coming back from Whop: confirm the payment first, then load the balance
       if (reference) {
         try {
-          const res = await verifyDeposit(reference);
-          setBalance(res.wallet?.balance ?? 0);
-          setWalletNotice({ kind: 'ok', text: 'Payment received. Your wallet has been topped up.' });
+          if (whopStatus === 'canceled' || whopStatus === 'failed') {
+            setWalletNotice({ kind: 'error', text: 'Payment was not completed. You have not been charged.' });
+          } else {
+            const res = await verifyDeposit(reference, paymentId);
+            if (res.pending) {
+              setWalletNotice({ kind: 'ok', text: 'Payment is processing. Your wallet will update in a minute.' });
+            } else {
+              setBalance(res.wallet?.balance ?? 0);
+              setWalletNotice({ kind: 'ok', text: 'Payment received. Your wallet has been topped up.' });
+            }
+          }
         } catch (err) {
           setWalletNotice({ kind: 'error', text: apiErrorMessage(err, 'We could not confirm that payment yet. If you were charged, refresh in a minute.') });
         } finally {
-          searchParams.delete('reference');
-          searchParams.delete('trxref');
+          ['reference', 'payment', 'status'].forEach((k) => searchParams.delete(k));
           setSearchParams(searchParams, { replace: true });
         }
       }
@@ -173,9 +182,9 @@ function BillingPage() {
               disabled={redirecting}
               className="w-full mt-5 px-6 py-3 bg-[#A67102] text-white rounded-lg hover:bg-[#8a5e02] font-medium disabled:opacity-50"
             >
-              {redirecting ? 'Opening Paystack...' : 'Continue to payment'}
+              {redirecting ? 'Opening Whop...' : 'Continue to payment'}
             </button>
-            <p className="text-gray-500 text-xs mt-3 text-center">You'll be taken to Paystack to pay securely, then brought back here.</p>
+            <p className="text-gray-500 text-xs mt-3 text-center">You'll be taken to Whop to pay securely, then brought back here.</p>
           </div>
         </div>
       )}

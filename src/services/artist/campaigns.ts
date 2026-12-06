@@ -46,3 +46,35 @@ export const cancelCampaign = async (
   const res = await api.patch(`/campaigns/${id}/cancel`);
   return res.data;
 };
+
+export type CampaignCheckoutResult =
+  | { paid: "wallet"; campaign: Campaign }
+  | { paid: "whop"; amount: number; authorization_url: string; reference: string };
+
+/**
+ * Pay for and submit a campaign in one step. If the wallet covers it the
+ * campaign is submitted now; otherwise send the user to `authorization_url`
+ * to pay the shortfall on Whop. Whop brings them back to
+ * /dashboard/campaigns?reference=...&payment=pay_..., where
+ * confirmCampaignCheckout runs.
+ */
+export const checkoutCampaign = async (
+  payload: CreateCampaignPayload
+): Promise<CampaignCheckoutResult> => {
+  const res = await api.post("/campaigns/checkout", payload);
+  return res.data;
+};
+
+/**
+ * Confirms the Whop payment and submits its campaign (safe to call twice).
+ * `pending: true` means Whop is still processing; the webhook will finish it.
+ */
+export const confirmCampaignCheckout = async (
+  reference: string,
+  paymentId?: string | null
+): Promise<
+  { message: string; campaign: Campaign; pending?: false } | { message: string; pending: true }
+> => {
+  const res = await api.post("/campaigns/checkout/confirm", { reference, paymentId });
+  return res.data;
+};
