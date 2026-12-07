@@ -205,15 +205,12 @@ export const Campaign: React.FC = () => {
     }
   };
 
-<<<<<<< Updated upstream
-=======
   const selected = packages.find((p) => p.tier === tier);
   // What Whop will charge if the wallet doesn't cover the package (min ₦100)
   const shortfall =
     selected && balance !== null && balance < selected.budget
       ? Math.max(Math.round((selected.budget - balance) * 100) / 100, 100)
       : 0;
->>>>>>> Stashed changes
 
   return (
     <div className="w-full pb-28 md:pb-0">
@@ -450,8 +447,6 @@ export const Campaign: React.FC = () => {
               />
             </div>
 
-<<<<<<< Updated upstream
-=======
             {selected && (
               <div className="rounded-md border border-zinc-800 bg-zinc-950 p-3 text-sm space-y-1">
                 <div className="flex justify-between">
@@ -482,11 +477,10 @@ export const Campaign: React.FC = () => {
                 you're refunded the difference.
               </p>
             )}
->>>>>>> Stashed changes
 
             {error && (
               <p className="text-red-400 text-sm" role="alert">
-                {error} <Link to="/billing" className="text-[#A67102] underline">Add funds</Link>
+                {error} <Link to="/dashboard/wallet" className="text-[#A67102] underline">Add funds</Link>
               </p>
             )}
           </form>

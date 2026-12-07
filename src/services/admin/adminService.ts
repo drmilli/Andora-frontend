@@ -102,3 +102,24 @@ export const setUserRole = async (id: string, role: string): Promise<{ message: 
   const res = await api.put(`/admin/users/${id}/role`, { role });
   return res.data;
 };
+
+// --- Manual wallet credit ---
+
+export interface AdminCreditResult {
+  message: string;
+  /** True when this requestId was already applied; nothing new was credited */
+  duplicate: boolean;
+  wallet: { userId: string; balance: number };
+}
+
+/**
+ * Add funds to a user's wallet by hand. Use one `requestId` per submission so
+ * a retry or double-click never credits twice. Admins can't credit themselves.
+ */
+export const creditUserWallet = async (
+  userId: string,
+  payload: { amount: number; reason: string; requestId: string }
+): Promise<AdminCreditResult> => {
+  const res = await api.post(`/admin/users/${userId}/wallet/credit`, payload);
+  return res.data;
+};

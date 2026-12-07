@@ -16,34 +16,37 @@ import {
 } from "@/components/ui/carousel";
 
 import { Download, NotebookPen } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { GetAllTransactionsResponse } from "@/types/transactions";
 import type { AdminOverview } from "@/types/admin/admin";
 import { fetchAllTransactions, fetchOverview } from "@/services/admin/adminService";
 import { apiErrorMessage, formatNaira } from "@/lib/influencer";
+import { AddFundsDialog } from "./AddFundsDialog";
 
 function AdminWallet() {
   const [transactions, setTransactions] = useState<GetAllTransactionsResponse[]>([]);
   const [overview, setOverview] = useState<AdminOverview | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [notice, setNotice] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const [tx, ov] = await Promise.all([fetchAllTransactions(), fetchOverview()]);
+      setTransactions(Array.isArray(tx) ? (tx as GetAllTransactionsResponse[]) : []);
+      setOverview(ov);
+    } catch (err) {
+      setError(apiErrorMessage(err, "Could not load wallet data"));
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
   useEffect(() => {
-    const load = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const [tx, ov] = await Promise.all([fetchAllTransactions(), fetchOverview()]);
-        setTransactions(Array.isArray(tx) ? (tx as GetAllTransactionsResponse[]) : []);
-        setOverview(ov);
-      } catch (err) {
-        setError(apiErrorMessage(err, "Could not load wallet data"));
-      } finally {
-        setLoading(false);
-      }
-    };
     load();
-  }, []);
+  }, [load]);
 
   // Shape each transaction into the row the table already renders
   const summaries = transactions.map((t) => {
@@ -194,9 +197,16 @@ function AdminWallet() {
 
 
       <div className="mt-10">
-        <div className="mb-6">
+        <div className="mb-6 flex items-center justify-between gap-3 flex-wrap">
           <h2 className="text-xl font-normal">This Week</h2>
+          <AddFundsDialog
+            onCredited={(message) => {
+              setNotice(message);
+              load();
+            }}
+          />
         </div>
+        {notice && <p role="status" className="mb-4 text-sm text-green-400">{notice}</p>}
     <div className="bg-zinc-950 rounded-lg border border-zinc-800 overflow-x-auto ">
   <div className="min-w-[600px] md:min-w-full max-w-6xl mx-auto">
     <table className="w-full">
