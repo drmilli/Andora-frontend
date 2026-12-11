@@ -44,7 +44,7 @@ export const InfluencerSignup: React.FC = () => {
     >
 
 
-      {/* <div className="relative mt-6 flex items-center">
+      {/* <div className="relative mt-6 flex items-center">z
         <div className="flex-grow border-t border-white/15" />
         <span className="mx-3 text-[0.7rem] uppercase tracking-[0.25em] text-white/50">
           Or
@@ -104,10 +104,10 @@ export const InfluencerSignup: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-1">
           <CountrySelect
-            label="Platforms"
-            name="platforms"
-            placeholder="Select Platforms"
-            required
+             label="Genre"
+             name="genre"
+             placeholder="Select Genre"
+             required
           />
 
         </div>
