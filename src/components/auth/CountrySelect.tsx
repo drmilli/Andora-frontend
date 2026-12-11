@@ -78,6 +78,9 @@ const GENRES: SelectOption[] = [
   { name: "R&B" },
   { name: "Rock" },
   { name: "Electronic" },
+  {name:"Afrobeat"},
+  {name:"Gospel"},
+  {name:"Amapiano"}
 ];
 
 const ENGAGEMENT_RATES: SelectOption[] = [
